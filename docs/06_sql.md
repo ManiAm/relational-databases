@@ -533,7 +533,7 @@ Triggers automatically execute predefined logic in response to specified databas
 
 ### Indexes
 
-Indexes are database structures that improve the performance of data retrieval operations. However, they consume additional storage and introduce overhead for insert, update, and delete operations. Index types and management syntax vary between database systems. See [Indexing](30_indexing.md) for details.
+Indexes are database structures that improve the performance of data retrieval operations. However, they consume additional storage and introduce overhead for insert, update, and delete operations. Index types and management syntax vary between database systems. See [Indexing](31_indexing.md) for details.
 
 | **Command**    | **Description**                        |
 |----------------|----------------------------------------|

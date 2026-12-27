@@ -226,7 +226,7 @@ with psycopg.connect(
 > **Notes:**
 > - The cursor context manager closes the cursor automatically when its block exits.
 > - Avoid hardcoding database passwords in source code. Use environment variables, configuration files, or a secrets manager instead.
-> - For more on Python database access, including ORMs and connection pooling, see [SQLAlchemy and ORM](26_python_sqlalchemy.md).
+> - For more on Python database access, including parameterized queries, transactions, and ORMs, see [Python Database Access](26_python_database_access.md).
 
 ## Database GUI Tools
 

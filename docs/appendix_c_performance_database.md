@@ -1,6 +1,6 @@
 # Performance Database
 
-The examples in [Performance Measurement](28_performance_measurement.md) and [Optimizing Database Performance](29_database_performance.md) use a larger dataset than the [sample database](appendix_b_sample_database.md) from the earlier chapters. Performance differences are difficult to observe with only a handful of rows — the tables below provide enough data for `EXPLAIN ANALYZE`, `pg_stat_statements`, and `pgbench` to produce meaningful results.
+The examples in [Performance Measurement](29_performance_measurement.md) and [Optimizing Database Performance](30_database_performance.md) use a larger dataset than the [sample database](appendix_b_sample_database.md) from the earlier chapters. Performance differences are difficult to observe with only a handful of rows — the tables below provide enough data for `EXPLAIN ANALYZE`, `pg_stat_statements`, and `pgbench` to produce meaningful results.
 
 ## Tables
 

@@ -44,7 +44,7 @@ When a single primary becomes a bottleneck or an availability risk — particula
 
 **Examples:** Galera Cluster (MySQL/MariaDB), MySQL Group Replication in multi-primary mode, EDB Postgres Distributed (BDR).
 
-> **Note:** Because of the coordination complexity involved in multi-primary replication, [sharding](36_sharding.md) — splitting data across independent servers — is generally a more effective way to horizontally scale write throughput.
+> **Note:** Because of the coordination complexity involved in multi-primary replication, [sharding](37_sharding.md) — splitting data across independent servers — is generally a more effective way to horizontally scale write throughput.
 
 ## Benefits of Replication
 
@@ -101,4 +101,4 @@ Tools such as Patroni (for PostgreSQL), Orchestrator (for MySQL), and VTOrc (wit
 
 ---
 
-[← Previous: Database Scaling](34_database_scaling.md) | [Next: Sharding →](36_sharding.md)
+[← Previous: Database Scaling](35_database_scaling.md) | [Next: Sharding →](37_sharding.md)

@@ -2,7 +2,7 @@
 
 This walkthrough demonstrates how to use SQLAlchemy with the PostgreSQL instance set up in [Setting Up PostgreSQL](04_setting_up_postgresql.md). It covers creating an engine, defining models, creating tables, and performing common database operations.
 
-For the concepts behind ORM, abstraction layers, and SQLAlchemy architecture, see [SQLAlchemy and ORM](26_python_sqlalchemy.md).
+For the concepts behind ORM, abstraction layers, and SQLAlchemy architecture, see [SQLAlchemy and ORM](27_python_sqlalchemy.md).
 
 ## Prerequisites
 
@@ -17,7 +17,7 @@ pip install "sqlalchemy>=2.0,<3.0" "psycopg[binary]"
 
 ## Creating the Engine
 
-The [engine](26_python_sqlalchemy.md#the-engine) is the starting point for all SQLAlchemy operations. It is created with a [database URL](26_python_sqlalchemy.md#database-url) that specifies the database, dialect, and driver:
+The [engine](27_python_sqlalchemy.md#the-engine) is the starting point for all SQLAlchemy operations. It is created with a [database URL](27_python_sqlalchemy.md#database-url) that specifies the database, dialect, and driver:
 
 ```python
 from sqlalchemy import create_engine
@@ -34,7 +34,7 @@ The `echo=True` parameter logs every SQL statement that SQLAlchemy generates to 
 
 ## Defining a Model
 
-A **model** (or **mapped class**) is a Python class that maps to a database table using [declarative mapping](26_python_sqlalchemy.md#declarative-mapping). Each instance of the class represents a row:
+A **model** (or **mapped class**) is a Python class that maps to a database table using [declarative mapping](27_python_sqlalchemy.md#declarative-mapping). Each instance of the class represents a row:
 
 ```python
 from decimal import Decimal
@@ -92,7 +92,7 @@ A few things to note about the generated DDL:
 
 ## Working with Sessions
 
-The [session](26_python_sqlalchemy.md#sessions) manages interactions between Python objects and the database. Use it as a context manager to ensure proper cleanup:
+The [session](27_python_sqlalchemy.md#sessions) manages interactions between Python objects and the database. Use it as a context manager to ensure proper cleanup:
 
 ```python
 from sqlalchemy.orm import Session
@@ -125,7 +125,7 @@ with Session(engine) as session:
 
 ## Querying Data
 
-SQLAlchemy 2.x uses the `select()` construct to build [queries](26_python_sqlalchemy.md#querying-objects):
+SQLAlchemy 2.x uses the `select()` construct to build [queries](27_python_sqlalchemy.md#querying-objects):
 
 ```python
 from sqlalchemy import select
@@ -170,7 +170,7 @@ with Session(engine) as session:
     print(user)
 ```
 
-`session.get()` checks the [identity map](26_python_sqlalchemy.md#sessions) first. If the object is already present and has not been expired, it is returned without issuing a SQL query. Otherwise, SQLAlchemy queries the database. If no matching row is found, `None` is returned.
+`session.get()` checks the [identity map](27_python_sqlalchemy.md#sessions) first. If the object is already present and has not been expired, it is returned without issuing a SQL query. Otherwise, SQLAlchemy queries the database. If no matching row is found, `None` is returned.
 
 **Ordering results:**
 
@@ -184,7 +184,7 @@ with Session(engine) as session:
 
 ## Updating Data
 
-The session's [unit of work](26_python_sqlalchemy.md#sessions) tracks changes to loaded objects automatically. Modify an attribute and commit:
+The session's [unit of work](27_python_sqlalchemy.md#sessions) tracks changes to loaded objects automatically. Modify an attribute and commit:
 
 ```python
 with Session(engine) as session:
@@ -206,9 +206,9 @@ with Session(engine) as session:
 
 ## Using SQLAlchemy Core (Without the ORM)
 
-[SQLAlchemy Core](26_python_sqlalchemy.md#core) lets you execute SQL statements without mapping results to objects. This is useful for bulk operations, complex queries, or when you prefer working with rows directly.
+[SQLAlchemy Core](27_python_sqlalchemy.md#core) lets you execute SQL statements without mapping results to objects. This is useful for bulk operations, complex queries, or when you prefer working with rows directly.
 
-The example below uses `text()` to execute raw SQL with named parameters. Core also provides the [SQL Expression Language](26_python_sqlalchemy.md#core) for building queries programmatically — `text()` is the simplest starting point.
+The example below uses `text()` to execute raw SQL with named parameters. Core also provides the [SQL Expression Language](27_python_sqlalchemy.md#core) for building queries programmatically — `text()` is the simplest starting point.
 
 ```python
 from sqlalchemy import text
@@ -302,4 +302,4 @@ with Session(engine) as session:
 
 ---
 
-[← Previous: SQLAlchemy and ORM](26_python_sqlalchemy.md) | [Next: Performance Measurement →](28_performance_measurement.md)
+[← Previous: SQLAlchemy and ORM](27_python_sqlalchemy.md) | [Next: Performance Measurement →](29_performance_measurement.md)

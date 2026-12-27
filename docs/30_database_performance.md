@@ -1,6 +1,6 @@
 # Optimizing Database Performance
 
-This document covers common techniques for improving the performance of relational databases. The focus is on approaches that apply within a single database instance — scaling across multiple instances is covered in [Database Scaling](34_database_scaling.md).
+This document covers common techniques for improving the performance of relational databases. The focus is on approaches that apply within a single database instance — scaling across multiple instances is covered in [Database Scaling](35_database_scaling.md).
 
 | Technique              | Description                                                                |
 | ---------------------- | -------------------------------------------------------------------------- |
@@ -13,13 +13,13 @@ This document covers common techniques for improving the performance of relation
 
 ## Measure Before Optimizing
 
-Before applying any optimization, establish a baseline and identify the actual bottleneck. Optimizing without measurement risks spending effort on the wrong problem. For a detailed guide on what to measure, which PostgreSQL tools to use, and how to benchmark, see [Performance Measurement](28_performance_measurement.md).
+Before applying any optimization, establish a baseline and identify the actual bottleneck. Optimizing without measurement risks spending effort on the wrong problem. For a detailed guide on what to measure, which PostgreSQL tools to use, and how to benchmark, see [Performance Measurement](29_performance_measurement.md).
 
 ## Indexing
 
 An **index** is a data structure that the database maintains alongside a table to speed up data retrieval. Without an index, the database must perform a **sequential scan** — reading every row to find matches. With an appropriate index, the database can jump directly to the relevant rows, reducing lookup time from O(N) to O(log N).
 
-Key indexing concepts include B-tree indexes, primary key indexes, composite indexes, the leftmost prefix rule, and trade-offs around write overhead and storage cost. For a full explanation with examples, see [Indexing](30_indexing.md).
+Key indexing concepts include B-tree indexes, primary key indexes, composite indexes, the leftmost prefix rule, and trade-offs around write overhead and storage cost. For a full explanation with examples, see [Indexing](31_indexing.md).
 
 ## Query Optimization
 
@@ -182,7 +182,7 @@ Partitioning improves performance in two main ways:
 - **Partition pruning** — when a query filters on the partition key, the database scans only the relevant partitions instead of the entire table.
 - **Maintenance efficiency** — operations like `VACUUM`, backups, and data archival can target individual partitions rather than the full table.
 
-For a detailed explanation of partitioning strategies (range, list, hash), syntax, and best practices, see [Partitioning](31_partitioning.md).
+For a detailed explanation of partitioning strategies (range, list, hash), syntax, and best practices, see [Partitioning](32_partitioning.md).
 
 ## Denormalization
 
@@ -207,4 +207,4 @@ The techniques above are the most common starting points. Other approaches cover
 
 ---
 
-[← Previous: Performance Measurement](28_performance_measurement.md) | [Next: Indexing →](30_indexing.md)
+[← Previous: Performance Measurement](29_performance_measurement.md) | [Next: Indexing →](31_indexing.md)

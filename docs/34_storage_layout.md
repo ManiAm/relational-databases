@@ -147,7 +147,7 @@ In PostgreSQL, a B-tree index maps column values to TIDs (described in [Reading 
 | **Bitmap heap scan** | Index pages, then matching heap pages in block order | Queries returning a moderate number of rows |
 | **Sequential scan** | All heap pages of the table | Large scans or queries without an efficient index access path |
 
-The existence of an index does not guarantee that PostgreSQL will use it — the query planner selects an access path based on estimated cost. For a detailed discussion of indexes and query optimization, see [Indexing](30_indexing.md).
+The existence of an index does not guarantee that PostgreSQL will use it — the query planner selects an access path based on estimated cost. For a detailed discussion of indexes and query optimization, see [Indexing](31_indexing.md).
 
 > **Note:** In PostgreSQL, an **index-only scan** also consults the **visibility map** to determine whether a heap page access can be avoided for each tuple. A **covering index** (one that includes all columns the query needs) enables this optimization, but it does not guarantee zero heap accesses — recently modified pages may still require a heap check.
 
@@ -202,7 +202,7 @@ On a table with millions of rows and dozens of columns, this means the database 
 
 ## Column-Oriented Storage
 
-The fundamental solution to this problem is **column-oriented storage** — a different physical layout where values are organized by column rather than by row. Instead of reading entire rows, a column-oriented database reads only the columns the query needs, dramatically reducing I/O for analytical workloads. Purpose-built analytical databases such as DuckDB, ClickHouse, Redshift, and Snowflake are designed around this model. See [Column-Oriented Storage](37_column_oriented_storage.md) for a detailed discussion.
+The fundamental solution to this problem is **column-oriented storage** — a different physical layout where values are organized by column rather than by row. Instead of reading entire rows, a column-oriented database reads only the columns the query needs, dramatically reducing I/O for analytical workloads. Purpose-built analytical databases such as DuckDB, ClickHouse, Redshift, and Snowflake are designed around this model. See [Column-Oriented Storage](38_column_oriented_storage.md) for a detailed discussion.
 
 Before the rise of these dedicated analytical engines, traditional row-oriented databases introduced their own adaptations to handle analytical workloads.
 
@@ -224,4 +224,4 @@ Recognizing the analytical limitations of row-oriented storage, major database v
 
 ---
 
-[← Previous: Partitioning Example](32_partitioning_example.md) | [Next: Database Scaling →](34_database_scaling.md)
+[← Previous: Partitioning Example](33_partitioning_example.md) | [Next: Database Scaling →](35_database_scaling.md)

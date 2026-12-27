@@ -607,4 +607,4 @@ CALL list_department_salaries('IT');
 
 ---
 
-[← Previous: Concurrency & WAL](24_concurrency_and_wal.md) | [Next: SQLAlchemy and ORM →](26_python_sqlalchemy.md)
+[← Previous: Concurrency & WAL](24_concurrency_and_wal.md) | [Next: Python Database Access →](26_python_database_access.md)

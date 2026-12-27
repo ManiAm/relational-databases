@@ -56,45 +56,46 @@ A ground-up walkthrough of relational databases and SQL using PostgreSQL — dat
 
 | # | Topic | Description |
 | -- | --- | --- |
-| 26 | [SQLAlchemy and ORM](docs/26_python_sqlalchemy.md) | ORM concepts, abstraction layers, and the SQLAlchemy toolkit |
-| 27 | [SQLAlchemy with PostgreSQL](docs/27_sqlalchemy_example.md) | Hands-on example: models, CRUD, and Core usage |
+| 26 | [Python Database Access](docs/26_python_database_access.md) | Using Psycopg directly — CRUD operations, parameterized queries, transactions, and error handling |
+| 27 | [SQLAlchemy and ORM](docs/27_python_sqlalchemy.md) | ORM concepts, abstraction layers, and the SQLAlchemy toolkit |
+| 28 | [SQLAlchemy with PostgreSQL](docs/28_sqlalchemy_example.md) | Hands-on example: models, CRUD, and Core usage |
 
 ## Performance & Storage
 
 | # | Topic | Description |
 | -- | --- | --- |
-| 28 | [Performance Measurement](docs/28_performance_measurement.md) | Key metrics, PostgreSQL diagnostic views, EXPLAIN, pgbench, and measurement workflow |
-| 29 | [Optimizing Database Performance](docs/29_database_performance.md) | Query plans, caching, connection pooling, and other techniques |
-| 30 | [Indexing](docs/30_indexing.md) | B-tree indexes, composite indexes, EXPLAIN, and indexing trade-offs |
-| 31 | [Partitioning](docs/31_partitioning.md) | Partition pruning, range/list/hash strategies, and when to partition |
-| 32 | [Partitioning Example](docs/32_partitioning_example.md) | Range and hash partitioning in MySQL |
-| 33 | [Row-Oriented Storage in Relational Databases](docs/33_storage_layout.md) | Row-oriented storage, pages, tuples, and why this layout suits transactions but not analytics |
+| 29 | [Performance Measurement](docs/29_performance_measurement.md) | Key metrics, PostgreSQL diagnostic views, EXPLAIN, pgbench, and measurement workflow |
+| 30 | [Optimizing Database Performance](docs/30_database_performance.md) | Query plans, caching, connection pooling, and other techniques |
+| 31 | [Indexing](docs/31_indexing.md) | B-tree indexes, composite indexes, EXPLAIN, and indexing trade-offs |
+| 32 | [Partitioning](docs/32_partitioning.md) | Partition pruning, range/list/hash strategies, and when to partition |
+| 33 | [Partitioning Example](docs/33_partitioning_example.md) | Range and hash partitioning in PostgreSQL |
+| 34 | [Row-Oriented Storage in Relational Databases](docs/34_storage_layout.md) | Row-oriented storage, pages, tuples, and why this layout suits transactions but not analytics |
 
 ## Scaling & High Availability
 
 | # | Topic | Description |
 | -- | --- | --- |
-| 34 | [Database Scaling](docs/34_database_scaling.md) | Vertical scaling versus horizontal scaling |
-| 35 | [Database Replication](docs/35_database_replication.md) | Single-primary and multi-primary replication |
-| 36 | [Sharding](docs/36_sharding.md) | Distributing data across multiple database instances, with a Citus deep-dive |
+| 35 | [Database Scaling](docs/35_database_scaling.md) | Vertical scaling versus horizontal scaling |
+| 36 | [Database Replication](docs/36_database_replication.md) | Single-primary and multi-primary replication |
+| 37 | [Sharding](docs/37_sharding.md) | Distributing data across multiple database instances, with a Citus deep-dive |
 
 ## Analytical Workloads
 
 | # | Topic | Description |
 | -- | --- | --- |
-| 37 | [Column-Oriented Storage](docs/37_column_oriented_storage.md) | OLTP vs OLAP workloads, HTAP, and dedicated analytical databases |
-| 38 | [DuckDB](docs/38_duckdb.md) | Embedded, columnar analytics in-process |
+| 38 | [Column-Oriented Storage](docs/38_column_oriented_storage.md) | OLTP vs OLAP workloads, HTAP, and dedicated analytical databases |
+| 39 | [DuckDB](docs/39_duckdb.md) | Embedded, columnar analytics in-process |
 
 ## Schema Evolution
 
 | # | Topic | Description |
 | -- | --- | --- |
-| 39 | [Database Migrations](docs/39_database_migrations.md) | Schema migration tools, versioned up/down scripts, cross-DBMS migration, and zero-downtime strategies |
+| 40 | [Database Migrations](docs/40_database_migrations.md) | Schema migration tools, versioned up/down scripts, cross-DBMS migration, and zero-downtime strategies |
 
 ## Appendices
 
 | # | Topic | Description |
 | -- | --- | --- |
 | A | [Normalization](docs/appendix_a_normalization.md) | Normal forms and database design |
-| B | [Sample Database](docs/appendix_b_sample_database.md) | The small toy-store dataset used in Chapters 10–27 |
+| B | [Sample Database](docs/appendix_b_sample_database.md) | The small toy-store dataset used in Chapters 10–28 |
 | C | [Performance Database](docs/appendix_c_performance_database.md) | The larger dataset (10M orders, 10K products) used in the Performance chapters |

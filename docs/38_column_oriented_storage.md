@@ -1,6 +1,6 @@
 # Column-Oriented Storage
 
-The [Row-Oriented Storage](33_storage_layout.md) chapter explained how traditional databases store data row by row — a design that suits transactions but reads unnecessary columns during analytical scans. This chapter explores **column-oriented storage**, the alternative designed for analytical workloads, and the broader landscape of OLTP and OLAP systems.
+The [Row-Oriented Storage](34_storage_layout.md) chapter explained how traditional databases store data row by row — a design that suits transactions but reads unnecessary columns during analytical scans. This chapter explores **column-oriented storage**, the alternative designed for analytical workloads, and the broader landscape of OLTP and OLAP systems.
 
 > **Note:** Several related but independent concepts are often confused:
 >
@@ -17,7 +17,7 @@ The [Row-Oriented Storage](33_storage_layout.md) chapter explained how tradition
 
 In a row-oriented database, values belonging to the same row are typically stored together. In a **column-oriented** database, values are organized by column instead. Data is often divided into groups of rows — called **row groups**, **data parts**, or other engine-specific names — within which column values are stored separately in column-specific chunks or segments.
 
-Consider the analytical query from the [Row-Oriented Storage](33_storage_layout.md#where-row-oriented-storage-struggles) chapter. In a row-oriented database, this query requires a table scan that reads pages containing both the required and unneeded columns:
+Consider the analytical query from the [Row-Oriented Storage](34_storage_layout.md#where-row-oriented-storage-struggles) chapter. In a row-oriented database, this query requires a table scan that reads pages containing both the required and unneeded columns:
 
 ```sql
 -- Total salary expenditure by region
@@ -79,4 +79,4 @@ Although these engines expose data through tables and SQL, they vary widely in r
 
 ---
 
-[← Previous: Sharding](36_sharding.md) | [Next: DuckDB →](38_duckdb.md)
+[← Previous: Sharding](37_sharding.md) | [Next: DuckDB →](39_duckdb.md)

@@ -1,6 +1,6 @@
 # SQLAlchemy and ORM
 
-[Database Connectivity](02_database_connectivity.md) covered the lower layers of database connectivity — drivers, wire protocols, standard APIs, connection strings, and connection pooling. This document focuses on the top two layers in the [connectivity stack](02_database_connectivity.md#connectivity-layers): **database abstraction** and **ORM (Object-Relational Mapper)**, using SQLAlchemy for Python.
+The [previous chapter](26_python_database_access.md) demonstrated how to interact with PostgreSQL from Python using the Psycopg driver directly — executing queries, using parameterized placeholders, and managing transactions. That approach works well, but as an application grows, writing raw SQL for every operation becomes repetitive, error-prone, and database-specific. This document introduces the top two layers in the [connectivity stack](02_database_connectivity.md#connectivity-layers) — **database abstraction** and **ORM (Object-Relational Mapper)** — using SQLAlchemy for Python.
 
 ## What Is an ORM?
 
@@ -302,8 +302,8 @@ With a direct driver (e.g., `psycopg` or `sqlite3`), switching databases require
 
 > **Takeaway:** SQLAlchemy significantly reduces the effort of switching databases, especially for standard CRUD operations using generic types. However, database-specific functions, types, and behaviors require attention regardless of the abstraction layer. The safest approach is to test against every target database, not just the one used in development.
 
-For a hands-on walkthrough of using SQLAlchemy with PostgreSQL, see [SQLAlchemy with PostgreSQL](27_sqlalchemy_example.md).
+For a hands-on walkthrough of using SQLAlchemy with PostgreSQL, see [SQLAlchemy with PostgreSQL](28_sqlalchemy_example.md).
 
 ---
 
-[← Previous: Using Cursors](25_cursors.md) | [Next: SQLAlchemy with PostgreSQL →](27_sqlalchemy_example.md)
+[← Previous: Python Database Access](26_python_database_access.md) | [Next: SQLAlchemy with PostgreSQL →](28_sqlalchemy_example.md)

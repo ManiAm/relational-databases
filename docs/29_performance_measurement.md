@@ -2,7 +2,7 @@
 
 Before optimizing a database, you need to know what is slow and why. A query that "feels slow" might be waiting on a lock, missing the buffer cache, or scanning a large table due to a missing index — each requiring a different fix. Measuring first ensures you spend effort on the actual bottleneck instead of guessing.
 
-This chapter covers the key metrics to watch, the tools PostgreSQL provides for measurement, and how to use them in a systematic workflow. The optimization techniques themselves are covered in [Optimizing Database Performance](29_database_performance.md).
+This chapter covers the key metrics to watch, the tools PostgreSQL provides for measurement, and how to use them in a systematic workflow. The optimization techniques themselves are covered in [Optimizing Database Performance](30_database_performance.md).
 
 ## Key Metrics
 
@@ -564,7 +564,7 @@ A practical step-by-step process for diagnosing a performance problem:
 - High dead tuple counts in `pg_stat_user_tables` — may need `VACUUM`
 - Unused indexes in `pg_stat_user_indexes` — adding write overhead without benefiting reads
 
-**4. Apply one optimization.** Based on the evidence, apply a single change — create an index, rewrite the query, run `ANALYZE`, adjust a configuration parameter, or run `VACUUM`. Changing one variable at a time makes it possible to attribute any improvement to a specific change. See [Optimizing Database Performance](29_database_performance.md).
+**4. Apply one optimization.** Based on the evidence, apply a single change — create an index, rewrite the query, run `ANALYZE`, adjust a configuration parameter, or run `VACUUM`. Changing one variable at a time makes it possible to attribute any improvement to a specific change. See [Optimizing Database Performance](30_database_performance.md).
 
 **5. Measure again.** Re-run `EXPLAIN ANALYZE` and compare. If benchmarking throughput, re-run `pgbench` with the same parameters and compare the `tps` result. Repeat under comparable conditions (same data, same concurrency, same cache state).
 
@@ -572,4 +572,4 @@ A practical step-by-step process for diagnosing a performance problem:
 
 ---
 
-[← Previous: SQLAlchemy with PostgreSQL](27_sqlalchemy_example.md) | [Next: Optimizing Database Performance →](29_database_performance.md)
+[← Previous: SQLAlchemy with PostgreSQL](28_sqlalchemy_example.md) | [Next: Optimizing Database Performance →](30_database_performance.md)

@@ -58,7 +58,7 @@ Relational databases have been around for decades, resulting in a mature ecosyst
 
 > \* PostgreSQL's predecessor, POSTGRES, was first released in 1989 at UC Berkeley. SQL support was introduced in its successor, Postgres95, before the project was renamed PostgreSQL in 1996.
 
-> The databases listed here use **row-oriented storage** — they store each row's columns together on disk, a layout optimized for transactional workloads. A different approach, **column-oriented storage**, stores each column separately and is designed for analytical workloads. See [Column-Oriented Storage](37_column_oriented_storage.md) for details.
+> The databases listed here use **row-oriented storage** — they store each row's columns together on disk, a layout optimized for transactional workloads. A different approach, **column-oriented storage**, stores each column separately and is designed for analytical workloads. See [Column-Oriented Storage](38_column_oriented_storage.md) for details.
 
 ## RDBMS Architecture
 

@@ -242,10 +242,10 @@ Partitioning adds complexity. PostgreSQL handles large, well-indexed tables effe
 - Primary keys and unique constraints must include the partition-key columns.
 - Queries that touch many partitions can be slower than the same query on a single table.
 
-> **Takeaway:** Start with proper indexing (see [Indexing](30_indexing.md)). Consider partitioning when the table is large enough that index maintenance, query performance, or data lifecycle management becomes a bottleneck.
+> **Takeaway:** Start with proper indexing (see [Indexing](31_indexing.md)). Consider partitioning when the table is large enough that index maintenance, query performance, or data lifecycle management becomes a bottleneck.
 
-For a hands-on walkthrough with range and hash partitioning examples, see [Partitioning Example](32_partitioning_example.md).
+For a hands-on walkthrough with range and hash partitioning examples, see [Partitioning Example](33_partitioning_example.md).
 
 ---
 
-[← Previous: Indexing](30_indexing.md) | [Next: Partitioning Example →](32_partitioning_example.md)
+[← Previous: Indexing](31_indexing.md) | [Next: Partitioning Example →](33_partitioning_example.md)

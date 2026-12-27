@@ -1,6 +1,6 @@
 # Partitioning Example
 
-This chapter provides a hands-on walkthrough of range and hash partitioning in PostgreSQL. For the concepts behind partitioning, see [Partitioning](31_partitioning.md).
+This chapter provides a hands-on walkthrough of range and hash partitioning in PostgreSQL. For the concepts behind partitioning, see [Partitioning](32_partitioning.md).
 
 ## Connect to PostgreSQL
 
@@ -45,7 +45,7 @@ Each partition covers one year. The `FROM` bound is inclusive and the `TO` bound
 
 <img src="../pics/db-view-partition.png" alt="DBeaver showing the sales table with its partitions: sales_2022, sales_2023, sales_2024, and sales_default" width="300">
 
-> **Note:** The primary key includes `sale_date` because PostgreSQL requires the partition key to be part of any primary key or unique constraint on a partitioned table (see [Primary Keys, Unique Constraints, and Indexes](31_partitioning.md#primary-keys-unique-constraints-and-indexes)).
+> **Note:** The primary key includes `sale_date` because PostgreSQL requires the partition key to be part of any primary key or unique constraint on a partitioned table (see [Primary Keys, Unique Constraints, and Indexes](32_partitioning.md#primary-keys-unique-constraints-and-indexes)).
 
 Insert sample data:
 
@@ -217,4 +217,4 @@ DROP DATABASE partitioning_example;
 
 ---
 
-[← Previous: Partitioning](31_partitioning.md) | [Next: Row-Oriented Storage in Relational Databases →](33_storage_layout.md)
+[← Previous: Partitioning](32_partitioning.md) | [Next: Row-Oriented Storage in Relational Databases →](34_storage_layout.md)

@@ -11,7 +11,7 @@ As described in [RDBMS Architecture](01_database.md#rdbms-architecture), relatio
 | **Communication protocol** | Defines how clients and servers exchange messages    | PostgreSQL protocol, MySQL protocol         |
 | **DBMS**                   | Executes queries and manages data                    | PostgreSQL, MySQL, SQL Server               |
 
-This document focuses on **database drivers** and **database access APIs**, along with related topics such as connection strings and connection pooling. Communication protocols (wire protocols) are low-level details handled by the driver — they are outside the scope of this project. The top two layers (database abstraction and ORM) are covered in [SQLAlchemy and ORM](26_python_sqlalchemy.md).
+This document focuses on **database drivers** and **database access APIs**, along with related topics such as connection strings and connection pooling. Communication protocols (wire protocols) are low-level details handled by the driver — they are outside the scope of this project. Working with the driver directly is covered in [Python Database Access](26_python_database_access.md). The top two layers (database abstraction and ORM) are covered in [SQLAlchemy and ORM](27_python_sqlalchemy.md).
 
 ## Why Drivers Are Needed
 
