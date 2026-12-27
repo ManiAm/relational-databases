@@ -8,6 +8,8 @@ This document covers common techniques for improving the performance of relation
 | **Query optimization** | Analyze and rewrite queries to minimize execution time                     |
 | **Caching**            | Store frequently accessed data in memory to reduce database load           |
 | **Connection pooling** | Reuse database connections to avoid per-request connection overhead        |
+| **Partitioning**       | Split large tables into smaller partitions to improve query and maintenance performance |
+| **Denormalization**    | Store redundant data to reduce joins and speed up read-heavy queries       |
 
 ## Measure Before Optimizing
 
@@ -295,16 +297,34 @@ The main challenge with caching is **cache invalidation** — ensuring the cache
 
 Opening a new database connection for every request is expensive — it involves TCP handshake, authentication, and resource allocation on the server. **Connection pooling** maintains a pool of reusable connections, allowing requests to borrow an existing connection instead of creating a new one. For a detailed explanation of how connection pooling works, see [Connection Pooling](02_database_connectivity.md#connection-pooling).
 
+## Partitioning
+
+**Partitioning** divides a large table into smaller, more manageable pieces called **partitions**. Each partition holds a subset of the table's rows, but the database presents them as a single logical table to the application.
+
+Partitioning improves performance in two main ways:
+
+- **Partition pruning** — when a query filters on the partition key, the database scans only the relevant partitions instead of the entire table.
+- **Maintenance efficiency** — operations like `VACUUM`, backups, and data archival can target individual partitions rather than the full table.
+
+For a detailed explanation of partitioning strategies (range, list, hash), syntax, and best practices, see [Partitioning](30_partitioning.md).
+
+## Denormalization
+
+**Denormalization** is the deliberate introduction of redundant data into a schema to reduce the number of joins required for read-heavy queries. While [normalization](appendix_a_normalization.md) organizes tables to eliminate redundancy and protect data integrity, denormalization trades some of that integrity for faster reads. Common denormalization techniques include:
+
+- **Adding a precomputed column** — store a value that would otherwise require a join or aggregation (e.g., adding `department_name` directly to the `employees` table).
+- **Summary tables** — maintain precomputed aggregates (e.g., total sales per region) that are refreshed periodically.
+
+Denormalization is best applied selectively — start with a normalized schema and denormalize only where measured performance requirements justify the added complexity. For a full comparison of normalization and denormalization, see [Appendix A — Normalization](appendix_a_normalization.md#normalization-vs-denormalization).
+
 ## Other Techniques
 
 The techniques above are the most common starting points. Other approaches covered elsewhere in this series include:
 
-| Technique                | Description                                                                                   | Reference                                                                                     |
-| ------------------------ | --------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------- |
-| Partitioning             | Divide large tables into partitions to improve manageability and enable partition pruning      | [Partitioning](30_partitioning.md)                                                            |
+| Technique                | Description                                                                                    | Reference                                                                                     |
+| ------------------------ | ---------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------- |
 | Materialized views       | Store precomputed query results to accelerate repeated reads, with a refresh and storage cost  | [Views — Materialized Views](20_views.md#materialized-views)                                  |
 | Proper data types        | Use the smallest appropriate data type to reduce storage and I/O                               | [SQL Data Types](07_sql_data_types.md)                                                        |
-| Denormalization          | Store redundant data to reduce joins and speed up reads                                        | Trade-off with [Normalization](appendix_a_normalization.md)                                   |
 | VACUUM                   | Reclaim space occupied by dead row versions for reuse                                          | [PostgreSQL documentation](https://www.postgresql.org/docs/current/routine-vacuuming.html)    |
 | ANALYZE                  | Update table statistics used by the query optimizer                                            | [PostgreSQL documentation](https://www.postgresql.org/docs/current/sql-analyze.html)          |
 | Transaction optimization | Keep transactions short, reduce lock contention, and acquire locks in a consistent order       | [Transactions](23_transactions.md)                                                            |
