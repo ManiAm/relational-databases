@@ -424,7 +424,7 @@ The `id` column appears once and contains the available ID from either table —
 
 ## Semi Join and Anti Join
 
-Semi joins and anti joins are logical join operations that test whether matching rows exist. Some database systems (such as [DuckDB](37_duckdb.md)) provide dedicated `SEMI JOIN` and `ANTI JOIN` syntax, but in PostgreSQL they are expressed using subqueries or other join constructs:
+Semi joins and anti joins are logical join operations that test whether matching rows exist. Some database systems (such as [DuckDB](38_duckdb.md)) provide dedicated `SEMI JOIN` and `ANTI JOIN` syntax, but in PostgreSQL they are expressed using subqueries or other join constructs:
 
 | Logical Operation | Description                                                                                              |
 |--------------------|----------------------------------------------------------------------------------------------------------|

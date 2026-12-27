@@ -52,11 +52,11 @@ Horizontal scaling in relational databases is typically achieved through two com
 
 | Technique                                     | What It Scales                     | Description                                                          |
 | --------------------------------------------- | ---------------------------------- | -------------------------------------------------------------------- |
-| **[Replication](34_database_replication.md)** | Primarily read throughput          | Copy data to multiple servers to spread read queries across replicas |
-| **[Sharding](35_sharding.md)**                | Storage, read and write throughput | Distribute subsets of data across independent database instances     |
+| **[Replication](35_database_replication.md)** | Primarily read throughput          | Copy data to multiple servers to spread read queries across replicas |
+| **[Sharding](36_sharding.md)**                | Storage, read and write throughput | Distribute subsets of data across independent database instances     |
 
 These techniques can be combined — each shard can have its own replicas to provide both scalability and high availability.
 
 ---
 
-[← Previous: Row-Oriented Storage in Relational Databases](32_storage_layout.md) | [Next: Database Replication →](34_database_replication.md)
+[← Previous: Row-Oriented Storage in Relational Databases](33_storage_layout.md) | [Next: Database Replication →](35_database_replication.md)

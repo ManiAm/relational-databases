@@ -1,6 +1,6 @@
 # Optimizing Database Performance
 
-This document covers common techniques for improving the performance of relational databases. The focus is on approaches that apply within a single database instance — scaling across multiple instances is covered in [Database Scaling](33_database_scaling.md).
+This document covers common techniques for improving the performance of relational databases. The focus is on approaches that apply within a single database instance — scaling across multiple instances is covered in [Database Scaling](34_database_scaling.md).
 
 | Technique              | Description                                                                |
 | ---------------------- | -------------------------------------------------------------------------- |
@@ -15,9 +15,15 @@ This document covers common techniques for improving the performance of relation
 
 Before applying any optimization, establish a baseline and identify the actual bottleneck. Optimizing without measurement risks spending effort on the wrong problem. For a detailed guide on what to measure, which PostgreSQL tools to use, and how to benchmark, see [Performance Measurement](28_performance_measurement.md).
 
-## Example Schema
+## Indexing
 
-The examples throughout this chapter use two tables — `departments` and `employees`:
+An **index** is a data structure that the database maintains alongside a table to speed up data retrieval. Without an index, the database must perform a **sequential scan** — reading every row to find matches. With an appropriate index, the database can jump directly to the relevant rows, reducing lookup time from O(N) to O(log N).
+
+Key indexing concepts include B-tree indexes, primary key indexes, composite indexes, the leftmost prefix rule, and trade-offs around write overhead and storage cost. For a full explanation with examples, see [Indexing](30_indexing.md).
+
+## Query Optimization
+
+The examples in this section use two tables — `departments` and `employees`:
 
 ```sql
 CREATE TABLE departments (
@@ -55,136 +61,6 @@ CREATE TABLE employees (
 | 3  | Charlie    | Doe       | charlie@example.com | 28  | 3             | 75000.00 |
 | 4  | John       | Lee       | john@example.com    | 40  | 1             | 95000.00 |
 | 5  | Diana      | Clark     | diana@example.com   | 32  | 2             | 85000.00 |
-
-## Indexing
-
-An **index** is a data structure that the database maintains alongside a table to speed up data retrieval. Without an index, the database must perform a **sequential scan** — reading every row in the table to find matches. With an index, the database can jump directly to the relevant rows, much like a book index lets you jump to a specific page instead of reading cover to cover.
-
-### How Indexes Work
-
-Most relational databases use **B-tree** (balanced tree) indexes by default. A B-tree keeps data sorted in a hierarchical structure that supports lookups, range scans, and ordering efficiently.
-
-| Operation                      | Simplified complexity |
-| ------------------------------ | --------------------- |
-| Full table scan                | O(N)                  |
-| B-tree point lookup            | O(log N)              |
-| B-tree range scan (K matches)  | O(log N + K)          |
-
-These are simplified costs for in-memory operations. Actual performance also depends on disk I/O, row retrieval from the table, and other factors.
-
-### Primary Key Indexes
-
-Primary keys are automatically indexed in most relational databases. Queries that filter on the primary key can use this index to locate matching rows efficiently:
-
-```sql
-SELECT *
-FROM employees
-WHERE id = 101;
-```
-
-Even with millions of rows, this query can run efficiently because the database can use the primary key index rather than scanning the entire table.
-
-### Creating an Index
-
-Non-key columns such as `first_name` are not indexed by default. A query filtering on `first_name` may require scanning every row:
-
-```sql
-SELECT *
-FROM employees
-WHERE first_name = 'John';
-```
-
-To speed up this query, create an index:
-
-```sql
-CREATE INDEX idx_first_name ON employees(first_name);
-```
-
-After creating the index, the database can use it to locate matching rows without scanning the entire table.
-
-### Verifying Index Usage with EXPLAIN
-
-Use `EXPLAIN` to view the estimated execution plan for a query without running it. `EXPLAIN ANALYZE` goes further — it executes the query and reports actual timing and row counts alongside the estimates:
-
-| Command                        | Description                                                       |
-| ------------------------------ | ----------------------------------------------------------------- |
-| `EXPLAIN`                      | Shows the estimated execution plan without executing the query    |
-| `EXPLAIN ANALYZE`              | Executes the query and reports actual execution statistics        |
-| `EXPLAIN (ANALYZE, BUFFERS)`   | Additionally reports buffer usage to help analyze I/O behavior    |
-
-```sql
-EXPLAIN
-SELECT *
-FROM employees
-WHERE first_name = 'John';
-```
-
-With only 5 rows in the table, PostgreSQL performs a sequential scan both before and after creating the index:
-
-```text
-                         QUERY PLAN
-------------------------------------------------------------
- Seq Scan on employees  (cost=0.00..1.06 rows=1 width=482)
-   Filter: ((first_name)::text = 'John'::text)
-```
-
-`Seq Scan` indicates that every row is examined. For a 5-row table this is effectively instant, but for large tables it becomes the slowest approach. PostgreSQL chose `Seq Scan` even with the index because the table is so small that scanning it is cheaper than using the index.
-
-On a larger table, the same query would produce an `Index Scan` — the database uses the index to jump directly to matching rows instead of examining every one:
-
-```text
-                                    QUERY PLAN
-----------------------------------------------------------------------------------
- Index Scan using idx_first_name on employees  (cost=0.13..8.15 rows=1 width=482)
-   Index Cond: ((first_name)::text = 'John'::text)
-```
-
-> **Note:** The query planner considers table size, data distribution, and cost estimates when choosing between a sequential scan and an index scan. It may choose a sequential scan even when an index exists — for example, on very small tables or when the query matches a large proportion of rows — because it estimates that scanning the table is cheaper than using the index.
-
-### Composite Indexes
-
-A **composite index** covers multiple columns. It is useful when queries frequently filter or sort by the same combination of columns:
-
-```sql
-CREATE INDEX idx_name_age ON employees(first_name, age);
-```
-
-Queries that filter on both columns benefit from this index. The order of conditions in the `WHERE` clause does not matter — both of these queries can use the same index:
-
-```sql
-SELECT *
-FROM employees
-WHERE first_name = 'Alice' AND age = 30;
-
-SELECT *
-FROM employees
-WHERE age = 30 AND first_name = 'Alice';
-```
-
-Composite B-tree indexes generally follow the **leftmost prefix rule** — they are most efficient when query conditions include the leading columns of the index. A query filtering only on a non-leading column is generally less efficient:
-
-```sql
--- Generally less efficient: does not constrain the leading column (first_name)
-SELECT *
-FROM employees
-WHERE age = 30;
-```
-
-> **Note:** Some database systems support optimizations such as index skip scans that can make non-leading column queries more efficient under certain conditions.
-
-### Indexing Considerations
-
-Indexes are not free. Keep the following trade-offs in mind:
-
-- **Write overhead** — Inserts, updates, and deletes may require additional index maintenance, increasing write overhead. Tables with many indexes may see slower write performance.
-
-- **Storage cost** — Index data can occupy significant disk space, especially on large tables with multiple indexes.
-
-- **Low-cardinality columns** — Indexes on columns with few distinct values may be less beneficial, particularly when queries match a large proportion of the table. However, low cardinality alone does not make an index useless — for example, a `status` column where 99% of rows are `'completed'` and 1% are `'pending'` can benefit significantly from an index when searching for `'pending'` records.
-
-- **Sorting** — An appropriate index can satisfy an `ORDER BY` clause without an additional sorting operation, which can improve performance for queries that sort by specific columns.
-
-## Query Optimization
 
 ### Batch Inserts
 
@@ -306,7 +182,7 @@ Partitioning improves performance in two main ways:
 - **Partition pruning** — when a query filters on the partition key, the database scans only the relevant partitions instead of the entire table.
 - **Maintenance efficiency** — operations like `VACUUM`, backups, and data archival can target individual partitions rather than the full table.
 
-For a detailed explanation of partitioning strategies (range, list, hash), syntax, and best practices, see [Partitioning](30_partitioning.md).
+For a detailed explanation of partitioning strategies (range, list, hash), syntax, and best practices, see [Partitioning](31_partitioning.md).
 
 ## Denormalization
 
@@ -331,4 +207,4 @@ The techniques above are the most common starting points. Other approaches cover
 
 ---
 
-[← Previous: Performance Measurement](28_performance_measurement.md) | [Next: Partitioning →](30_partitioning.md)
+[← Previous: Performance Measurement](28_performance_measurement.md) | [Next: Indexing →](30_indexing.md)
