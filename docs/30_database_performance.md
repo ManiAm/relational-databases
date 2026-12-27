@@ -1,6 +1,6 @@
 # Optimizing Database Performance
 
-This document covers common techniques for improving the performance of relational databases. The focus is on approaches that apply within a single database instance — scaling across multiple instances is covered in [Database Scaling](35_database_scaling.md).
+This document covers common techniques for improving the performance of relational databases. The focus is on approaches that apply within a single database instance — scaling across multiple instances is covered in [Database Scaling](36_database_scaling.md).
 
 | Technique              | Description                                                                |
 | ---------------------- | -------------------------------------------------------------------------- |
@@ -150,24 +150,19 @@ Choose based on readability and intended semantics, and compare execution plans 
 
 ## Caching
 
-**Caching** stores frequently accessed data in memory to avoid redundant computation or retrieval. It operates at two levels:
+**Caching** stores frequently accessed data in faster-access storage, typically memory, to avoid redundant computation or retrieval. In the context of database performance, caching operates at two main levels:
 
-| Level                         | Purpose                                                            |
-| ----------------------------- | ------------------------------------------------------------------ |
-| **Database-level caching**    | Caches data pages and internal structures to reduce disk I/O       |
-| **Application-level caching** | Caches query results or computed data to reduce database requests  |
+<img src="../pics/caching.png" alt="Caching taxonomy: application-level (in-process and external) and database-level (internal cache)" width="550">
 
-Database-level caching is managed internally by the database engine (e.g., PostgreSQL's shared buffers). Application-level caching uses an external in-memory data store such as [Redis](https://redis.io/) or [Memcached](https://memcached.org/), and typically follows the **cache-aside** pattern:
+**Database-level caching** is managed internally by the database engine. For example, PostgreSQL maintains **shared buffers** — an area of RAM that caches database pages so that repeated accesses to cached pages do not require physical disk I/O. This level of caching is automatic and requires no application code.
 
-1. **Cache hit** — The requested data is found in the cache and returned immediately.
-2. **Cache miss** — The data is not in the cache. The application queries the database, returns the result, and stores it for future requests.
+**Application-level caching** is managed by the application and can take two forms:
 
-<img src="../pics/DB-Cache.png" alt="segment" width="700">
+- **In-process cache** — data is stored in the application's own memory (e.g., Python's `functools.lru_cache` or Java Caffeine). This provides low-latency access but is local to a single process and is not shared across application instances.
 
-The main challenge with caching is **cache invalidation** — ensuring the cache reflects current data when the database changes. Common strategies include:
+- **External cache** — data is stored in a separate caching service such as [Redis](https://redis.io/) or [Memcached](https://memcached.org/). This allows multiple application instances to share cached data and is widely used to reduce database load at scale.
 
-- **Time-to-live (TTL)** — Cached entries expire after a fixed duration. This limits how long stale data can persist, but does not guarantee immediate consistency after a database update.
-- **Explicit invalidation** — The application removes or updates specific cache keys when the underlying data changes.
+One of the main challenges with application-level caching is **cache invalidation** — keeping cached data consistent with the underlying database when data changes. For a detailed guide — including caching patterns, cache-aside implementation, invalidation strategies, stampede prevention, and when to cache — see [Application-Level Caching](32_application_level_caching.md).
 
 ## Connection Pooling
 
@@ -182,7 +177,7 @@ Partitioning improves performance in two main ways:
 - **Partition pruning** — when a query filters on the partition key, the database scans only the relevant partitions instead of the entire table.
 - **Maintenance efficiency** — operations like `VACUUM`, backups, and data archival can target individual partitions rather than the full table.
 
-For a detailed explanation of partitioning strategies (range, list, hash), syntax, and best practices, see [Partitioning](32_partitioning.md).
+For a detailed explanation of partitioning strategies (range, list, hash), syntax, and best practices, see [Partitioning](33_partitioning.md).
 
 ## Denormalization
 

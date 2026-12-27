@@ -417,4 +417,4 @@ Indexes are not free. Keep the following trade-offs in mind:
 
 ---
 
-[← Previous: Optimizing Database Performance](30_database_performance.md) | [Next: Partitioning →](32_partitioning.md)
+[← Previous: Optimizing Database Performance](30_database_performance.md) | [Next: Application-Level Caching →](32_application_level_caching.md)

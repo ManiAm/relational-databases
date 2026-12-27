@@ -244,8 +244,8 @@ Partitioning adds complexity. PostgreSQL handles large, well-indexed tables effe
 
 > **Takeaway:** Start with proper indexing (see [Indexing](31_indexing.md)). Consider partitioning when the table is large enough that index maintenance, query performance, or data lifecycle management becomes a bottleneck.
 
-For a hands-on walkthrough with range and hash partitioning examples, see [Partitioning Example](33_partitioning_example.md).
+For a hands-on walkthrough with range and hash partitioning examples, see [Partitioning Example](34_partitioning_example.md).
 
 ---
 
-[← Previous: Indexing](31_indexing.md) | [Next: Partitioning Example →](33_partitioning_example.md)
+[← Previous: Application-Level Caching](32_application_level_caching.md) | [Next: Partitioning Example →](34_partitioning_example.md)

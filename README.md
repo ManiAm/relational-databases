@@ -67,30 +67,31 @@ A ground-up walkthrough of relational databases and SQL using PostgreSQL — dat
 | 29 | [Performance Measurement](docs/29_performance_measurement.md) | Key metrics, PostgreSQL diagnostic views, EXPLAIN, pgbench, and measurement workflow |
 | 30 | [Optimizing Database Performance](docs/30_database_performance.md) | Query plans, caching, connection pooling, and other techniques |
 | 31 | [Indexing](docs/31_indexing.md) | B-tree indexes, composite indexes, EXPLAIN, and indexing trade-offs |
-| 32 | [Partitioning](docs/32_partitioning.md) | Partition pruning, range/list/hash strategies, and when to partition |
-| 33 | [Partitioning Example](docs/33_partitioning_example.md) | Range and hash partitioning in PostgreSQL |
-| 34 | [Row-Oriented Storage in Relational Databases](docs/34_storage_layout.md) | Row-oriented storage, pages, tuples, and why this layout suits transactions but not analytics |
+| 32 | [Application-Level Caching](docs/32_application_level_caching.md) | Cache-aside with Redis, invalidation strategies, stampede prevention, and what to cache |
+| 33 | [Partitioning](docs/33_partitioning.md) | Partition pruning, range/list/hash strategies, and when to partition |
+| 34 | [Partitioning Example](docs/34_partitioning_example.md) | Range and hash partitioning in PostgreSQL |
+| 35 | [Row-Oriented Storage in Relational Databases](docs/35_storage_layout.md) | Row-oriented storage, pages, tuples, and why this layout suits transactions but not analytics |
 
 ## Scaling & High Availability
 
 | # | Topic | Description |
 | -- | --- | --- |
-| 35 | [Database Scaling](docs/35_database_scaling.md) | Vertical scaling versus horizontal scaling |
-| 36 | [Database Replication](docs/36_database_replication.md) | Single-primary and multi-primary replication |
-| 37 | [Sharding](docs/37_sharding.md) | Distributing data across multiple database instances, with a Citus deep-dive |
+| 36 | [Database Scaling](docs/36_database_scaling.md) | Vertical scaling versus horizontal scaling |
+| 37 | [Database Replication](docs/37_database_replication.md) | Single-primary and multi-primary replication |
+| 38 | [Sharding](docs/38_sharding.md) | Distributing data across multiple database instances, with a Citus deep-dive |
 
 ## Analytical Workloads
 
 | # | Topic | Description |
 | -- | --- | --- |
-| 38 | [Column-Oriented Storage](docs/38_column_oriented_storage.md) | OLTP vs OLAP workloads, HTAP, and dedicated analytical databases |
-| 39 | [DuckDB](docs/39_duckdb.md) | Embedded, columnar analytics in-process |
+| 39 | [Column-Oriented Storage](docs/39_column_oriented_storage.md) | OLTP vs OLAP workloads, HTAP, and dedicated analytical databases |
+| 40 | [DuckDB](docs/40_duckdb.md) | Embedded, columnar analytics in-process |
 
 ## Schema Evolution
 
 | # | Topic | Description |
 | -- | --- | --- |
-| 40 | [Database Migrations](docs/40_database_migrations.md) | Schema migration tools, versioned up/down scripts, cross-DBMS migration, and zero-downtime strategies |
+| 41 | [Database Migrations](docs/41_database_migrations.md) | Schema migration tools, versioned up/down scripts, cross-DBMS migration, and zero-downtime strategies |
 
 ## Appendices
 

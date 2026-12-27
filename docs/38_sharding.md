@@ -2,7 +2,7 @@
 
 Sharding is a horizontal scaling technique that distributes data across multiple database instances. The data is divided into smaller subsets called **shards**, each containing a portion of the total dataset. A database instance may host one or more shards.
 
-Unlike local table [partitioning](32_partitioning.md), which divides a table within a single database instance, sharding distributes data across multiple nodes — enabling scalability beyond the capacity of a single machine. See [Local Partitioning vs Sharding](#local-partitioning-vs-sharding) for a detailed comparison.
+Unlike local table [partitioning](33_partitioning.md), which divides a table within a single database instance, sharding distributes data across multiple nodes — enabling scalability beyond the capacity of a single machine. See [Local Partitioning vs Sharding](#local-partitioning-vs-sharding) for a detailed comparison.
 
 ## Common Solutions
 
@@ -55,7 +55,7 @@ Local partitioning and sharding both split data into smaller pieces, but they op
 | **Cross-partition query** | Native — the query planner handles it             | May require distributed query execution and result merging         |
 | **Main purpose**          | Query performance and data management             | Horizontal scalability beyond one machine                          |
 
-> **Note:** Local table partitioning alone does not constitute horizontal scaling — data still resides on a single server. Sharding is a form of distributed horizontal partitioning. See [Partitioning](32_partitioning.md) for details.
+> **Note:** Local table partitioning alone does not constitute horizontal scaling — data still resides on a single server. Sharding is a form of distributed horizontal partitioning. See [Partitioning](33_partitioning.md) for details.
 
 ## Citus
 
@@ -98,4 +98,4 @@ Citus turns a single PostgreSQL instance into a distributed cluster by sharding 
 
 ---
 
-[← Previous: Database Replication](36_database_replication.md) | [Next: Column-Oriented Storage →](38_column_oriented_storage.md)
+[← Previous: Database Replication](37_database_replication.md) | [Next: Column-Oriented Storage →](39_column_oriented_storage.md)
