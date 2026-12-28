@@ -222,6 +222,8 @@ Normally, the next read for this user triggers a cache miss and loads the update
 
 The cache now holds stale data despite the invalidation.
 
+<img src="../pics/race-cache.png" alt="segment" width="500">
+
 **Missed invalidation paths:** Every code path that modifies the data must include the corresponding cache invalidation — a missed path results in stale data. If the application caches query results rather than individual objects, a single database update may require invalidating multiple cache keys.
 
 **Infrastructure failures:** If the database transaction commits successfully but the application crashes or the cache becomes unreachable before the invalidation executes, the stale cache entry persists until its TTL expires or a subsequent successful invalidation removes it.
