@@ -98,4 +98,4 @@ Citus turns a single PostgreSQL instance into a distributed cluster by sharding 
 
 ---
 
-[← Previous: Database Replication](37_database_replication.md) | [Next: Column-Oriented Storage →](39_column_oriented_storage.md)
+[← Previous: Database Replication](36_database_replication.md) | [Next: Row-Oriented Storage →](38_storage_layout.md)

@@ -217,4 +217,4 @@ DROP DATABASE partitioning_example;
 
 ---
 
-[← Previous: Partitioning](33_partitioning.md) | [Next: Row-Oriented Storage in Relational Databases →](35_storage_layout.md)
+[← Previous: Partitioning](33_partitioning.md) | [Next: Database Scaling →](35_database_scaling.md)

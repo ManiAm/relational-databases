@@ -187,4 +187,4 @@ A common approach is to start with a normalized schema and selectively denormali
 
 ---
 
-[← Previous: Database Migrations](41_database_migrations.md) | [Back to Table of Contents](../README.md)
+[← Previous: Database Migrations](42_database_migrations.md) | [Back to Table of Contents](../README.md)

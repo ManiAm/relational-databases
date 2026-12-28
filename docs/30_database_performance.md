@@ -1,6 +1,6 @@
 # Optimizing Database Performance
 
-This document covers common techniques for improving the performance of relational databases. The focus is on approaches that apply within a single database instance — scaling across multiple instances is covered in [Database Scaling](36_database_scaling.md).
+This document covers common techniques for improving the performance of relational databases. The focus is on approaches that apply within a single database instance — scaling across multiple instances is covered in [Database Scaling](35_database_scaling.md).
 
 | Technique              | Description                                                                |
 | ---------------------- | -------------------------------------------------------------------------- |

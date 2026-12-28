@@ -2,14 +2,14 @@
 
 > **In brief:** DuckDB is an embedded, in-process analytical database — often described as "the SQLite of analytics." It requires no server, runs inside your application, and is optimized for fast analytical queries on columnar data.
 
-The [previous chapter](39_column_oriented_storage.md) introduced column-oriented storage and the landscape of analytical databases. This chapter focuses on **DuckDB** — an embedded OLAP database that brings columnar analytics to a single process with no external infrastructure to set up or manage.
+The [previous chapter](40_column_oriented_storage.md) introduced column-oriented storage and the landscape of analytical databases. This chapter focuses on **DuckDB** — an embedded OLAP database that brings columnar analytics to a single process with no external infrastructure to set up or manage.
 
 ## Core Characteristics
 
 | Characteristic | Description |
 | --- | --- |
 | **Embedded (in-process)** | No server to install or manage. DuckDB runs as a library inside your application (Python, R, Java, Node.js) or as a standalone CLI binary. |
-| **Column-oriented storage** | Data is stored by column rather than by row, enabling efficient analytical scans. See [Column-Oriented Storage](39_column_oriented_storage.md) for details. |
+| **Column-oriented storage** | Data is stored by column rather than by row, enabling efficient analytical scans. See [Column-Oriented Storage](40_column_oriented_storage.md) for details. |
 | **Vectorized execution** | Queries process data in batches (called vectors) rather than one row at a time. This reduces per-row overhead and improves CPU cache utilization. |
 | **Parallel execution** | Uses multiple CPU cores within a single process to accelerate analytical queries. |
 | **Rich SQL support** | PostgreSQL-inspired SQL dialect supporting joins, window functions, CTEs, transactions, constraints, and advanced analytical operations. |
@@ -133,4 +133,4 @@ with duckdb.connect("mydb.duckdb") as con:
 
 ---
 
-[← Previous: Column-Oriented Storage](39_column_oriented_storage.md) | [Next: Database Migrations →](41_database_migrations.md)
+[← Previous: Column-Oriented Storage](40_column_oriented_storage.md) | [Next: Database Migrations →](42_database_migrations.md)
