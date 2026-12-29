@@ -152,8 +152,6 @@ Choose based on readability and intended semantics, and compare execution plans 
 
 **Caching** stores frequently accessed data in faster-access storage, typically memory, to avoid redundant computation or retrieval. In the context of database performance, caching operates at two main levels:
 
-<img src="../pics/caching.png" alt="Caching taxonomy: application-level (in-process and external) and database-level (internal cache)" width="550">
-
 **Database-level caching** is managed internally by the database engine. For example, PostgreSQL maintains **shared buffers** — an area of RAM that caches database pages so that repeated accesses to cached pages do not require physical disk I/O. This level of caching is automatic and requires no application code.
 
 **Application-level caching** is managed by the application and can take two forms:
@@ -161,6 +159,8 @@ Choose based on readability and intended semantics, and compare execution plans 
 - **In-process cache** — data is stored in the application's own memory (e.g., Python's `functools.lru_cache` or Java Caffeine). This provides low-latency access but is local to a single process and is not shared across application instances.
 
 - **External cache** — data is stored in a separate caching service such as [Redis](https://redis.io/) or [Memcached](https://memcached.org/). This allows multiple application instances to share cached data and is widely used to reduce database load at scale.
+
+<img src="../pics/caching.png" alt="Caching taxonomy: application-level (in-process and external) and database-level (internal cache)" width="500">
 
 One of the main challenges with application-level caching is **cache invalidation** — keeping cached data consistent with the underlying database when data changes. For a detailed guide — including caching patterns, cache-aside implementation, invalidation strategies, stampede prevention, and when to cache — see [Application-Level Caching](32_application_level_caching.md).
 

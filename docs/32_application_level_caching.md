@@ -6,7 +6,7 @@
 
 Database queries may involve SQL parsing, query planning, data retrieval, and network transfer. An in-memory cache can often return frequently accessed data with significantly lower latency.
 
-When the application checks the cache, the result is either a **cache hit** (the requested data is found in the cache) or a **cache miss** (the data is not in the cache, so the application must query the database). The **cache hit rate** — the proportion of requests served from the cache — is a key measure of caching effectiveness:
+When the application checks the cache, the result is either a **cache hit** (the requested data is found in the cache) or a **cache miss** (the data is not in the cache). The **cache hit rate** — the proportion of requests served from the cache — is a key measure of caching effectiveness:
 
 **Cache hit rate** = hits ÷ (hits + misses) × 100%
 
