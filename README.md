@@ -78,26 +78,27 @@ A ground-up walkthrough of relational databases and SQL using PostgreSQL — dat
 | 35 | [Database Scaling](docs/35_database_scaling.md) | Vertical scaling versus horizontal scaling |
 | 36 | [Database Replication](docs/36_database_replication.md) | Single-primary and multi-primary replication |
 | 37 | [Sharding](docs/37_sharding.md) | Distributing data across multiple database instances, with a Citus deep-dive |
+| 38 | [Distributed SQL](docs/38_distributed_sql.md) | Distributed SQL (NewSQL), CockroachDB architecture, Pebble and LSM-tree storage, Raft consensus, and comparison with traditional relational databases |
 
 ## Storage Internals
 
 | # | Topic | Description |
 | -- | --- | --- |
-| 38 | [Row-Oriented Storage in Relational Databases](docs/38_storage_layout.md) | Row-oriented storage, pages, tuples, and why this layout suits transactions but not analytics |
-| 39 | [Storing Binary Data](docs/39_binary_data.md) | Binary data, BLOBs, and storage strategies — relational databases, filesystems, and object storage |
+| 39 | [Row-Oriented Storage in Relational Databases](docs/39_storage_layout.md) | Row-oriented storage, pages, tuples, and why this layout suits transactions but not analytics |
+| 40 | [Storing Binary Data](docs/40_binary_data.md) | Binary data, BLOBs, and storage strategies — relational databases, filesystems, and object storage |
 
 ## Analytical Workloads
 
 | # | Topic | Description |
 | -- | --- | --- |
-| 40 | [Column-Oriented Storage](docs/40_column_oriented_storage.md) | OLTP vs OLAP workloads, HTAP, and dedicated analytical databases |
-| 41 | [DuckDB](docs/41_duckdb.md) | Embedded, columnar analytics in-process |
+| 41 | [Column-Oriented Storage](docs/41_column_oriented_storage.md) | OLTP vs OLAP workloads, HTAP, and dedicated analytical databases |
+| 42 | [DuckDB](docs/42_duckdb.md) | Embedded, columnar analytics in-process |
 
 ## Schema Evolution
 
 | # | Topic | Description |
 | -- | --- | --- |
-| 42 | [Database Migrations](docs/42_database_migrations.md) | Schema migration tools, versioned up/down scripts, cross-DBMS migration, and zero-downtime strategies |
+| 43 | [Database Migrations](docs/43_database_migrations.md) | Schema migration tools, versioned up/down scripts, cross-DBMS migration, and zero-downtime strategies |
 
 ## Appendices
 

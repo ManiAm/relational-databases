@@ -368,4 +368,4 @@ Cross-DBMS migration involves moving data **from one database system to another*
 
 ---
 
-[← Previous: DuckDB](41_duckdb.md) | [Next: Normalization →](appendix_a_normalization.md)
+[← Previous: DuckDB](42_duckdb.md) | [Next: Normalization →](appendix_a_normalization.md)

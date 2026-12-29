@@ -1,6 +1,6 @@
 # Column-Oriented Storage
 
-The [Row-Oriented Storage](38_storage_layout.md) chapter explained how traditional databases store data row by row — a design that suits transactions but reads unnecessary columns during analytical scans. This chapter explores **column-oriented storage**, the alternative designed for analytical workloads, and the broader landscape of OLTP and OLAP systems.
+The [Row-Oriented Storage](39_storage_layout.md) chapter explained how traditional databases store data row by row — a design that suits transactions but reads unnecessary columns during analytical scans. This chapter explores **column-oriented storage**, the alternative designed for analytical workloads, and the broader landscape of OLTP and OLAP systems.
 
 > **Note:** Several related but independent concepts are often confused:
 >
@@ -17,7 +17,7 @@ The [Row-Oriented Storage](38_storage_layout.md) chapter explained how tradition
 
 In a row-oriented database, values belonging to the same row are typically stored together. In a **column-oriented** database, values are organized by column instead. Data is often divided into groups of rows — called **row groups**, **data parts**, or other engine-specific names — within which column values are stored separately in column-specific chunks or segments.
 
-Consider the analytical query from the [Row-Oriented Storage](38_storage_layout.md#where-row-oriented-storage-struggles) chapter. In a row-oriented database, this query requires a table scan that reads pages containing both the required and unneeded columns:
+Consider the analytical query from the [Row-Oriented Storage](39_storage_layout.md#where-row-oriented-storage-struggles) chapter. In a row-oriented database, this query requires a table scan that reads pages containing both the required and unneeded columns:
 
 ```sql
 -- Total salary expenditure by region
@@ -65,18 +65,18 @@ When analytical workloads outgrow what a traditional row-oriented database can h
 
 Although these engines expose data through tables and SQL, they vary widely in relational feature support, constraint enforcement, transaction guarantees, and row-level modification capabilities. The table below summarizes key differences:
 
-| Feature | **Apache Druid** | **Amazon Redshift** | **Google BigQuery** | **ClickHouse** | **Snowflake** | **DuckDB** |
+| Feature | **Google BigQuery** | **Apache Druid** | **Amazon Redshift** | **Snowflake** | **ClickHouse** | **DuckDB** |
 | --- | --- | --- | --- | --- | --- | --- |
-| **SQL support** | SQL via Apache Calcite | PostgreSQL-derived SQL | GoogleSQL | ClickHouse SQL dialect | SQL with extensions | PostgreSQL-inspired SQL |
-| **Data model** | Time-oriented datasources | Relational tables | Relational tables with nested types | Relational tables | Relational tables | Relational tables |
-| **ACID transactions** | Atomic ingestion and replacement at defined scopes | Yes (Snapshot or Serializable) | Yes (Snapshot Isolation) | Conditional insert guarantees; experimental multi-statement transactions | Yes (Read Committed) | Yes (Snapshot Isolation) |
-| **Constraint enforcement** | No traditional relational key enforcement | NOT NULL enforced; keys informational | NOT NULL supported; keys informational | CHECK supported; no PK uniqueness or FK enforcement | NOT NULL, CHECK enforced; key enforcement on hybrid tables | Standard relational constraints enforced |
-| **Physical storage** | Columnar segments with indexes | Compressed columnar storage with zone maps | Columnar (Capacitor) | Columnar MergeTree parts | Columnar micro-partitions (standard tables) | Columnar row groups and segments |
-| **Deployment** | Self-hosted or managed | AWS managed service | Google Cloud serverless | Self-hosted or managed | Cloud SaaS | Embedded, in-process |
-| **License** | Apache 2.0 | Proprietary | Proprietary | Apache 2.0 | Proprietary | MIT |
-| **Distributed execution** | Yes | Yes | Yes | Supported | Yes | No (single-node) |
-| **Best suited for** | Real-time event analytics, time series | Enterprise data warehousing | Serverless large-scale analytics | High-throughput analytics, observability | Cloud data warehousing, BI, ELT | Embedded analytics, data science, Parquet queries |
+| **SQL support** | GoogleSQL | SQL via Apache Calcite | PostgreSQL-derived SQL | SQL with extensions | ClickHouse SQL dialect | PostgreSQL-inspired SQL |
+| **Data model** | Relational tables with nested types | Time-oriented datasources | Relational tables | Relational tables | Relational tables | Relational tables |
+| **ACID transactions** | Yes (Snapshot Isolation) | Atomic ingestion and replacement at defined scopes | Yes (Snapshot or Serializable) | Yes (Read Committed) | Conditional insert guarantees; experimental multi-statement transactions | Yes (Snapshot Isolation) |
+| **Constraint enforcement** | NOT NULL supported; keys informational | No traditional relational key enforcement | NOT NULL enforced; keys informational | NOT NULL, CHECK enforced; key enforcement on hybrid tables | CHECK supported; no PK uniqueness or FK enforcement | Standard relational constraints enforced |
+| **Physical storage** | Columnar (Capacitor) | Columnar segments with indexes | Compressed columnar storage with zone maps | Columnar micro-partitions (standard tables) | Columnar MergeTree parts | Columnar row groups and segments |
+| **Deployment** | Google Cloud serverless | Self-hosted or managed | AWS managed service | Cloud SaaS | Self-hosted or managed | Embedded, in-process |
+| **License** | Proprietary | Apache 2.0 | Proprietary | Proprietary | Apache 2.0 | MIT |
+| **Distributed execution** | Yes | Yes | Yes | Yes | Supported | No (single-node) |
+| **Best suited for** | Serverless large-scale analytics | Real-time event analytics, time series | Enterprise data warehousing | Cloud data warehousing, BI, ELT | High-throughput analytics, observability | Embedded analytics, data science, Parquet queries |
 
 ---
 
-[← Previous: Storing Binary Data](39_binary_data.md) | [Next: DuckDB →](41_duckdb.md)
+[← Previous: Storing Binary Data](40_binary_data.md) | [Next: DuckDB →](42_duckdb.md)

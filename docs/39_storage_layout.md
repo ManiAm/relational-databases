@@ -202,7 +202,7 @@ On a table with millions of rows and dozens of columns, this means the database 
 
 ## Column-Oriented Storage
 
-The fundamental solution to this problem is **column-oriented storage** — a different physical layout where values are organized by column rather than by row. Instead of reading entire rows, a column-oriented database reads only the columns the query needs, dramatically reducing I/O for analytical workloads. Purpose-built analytical databases such as DuckDB, ClickHouse, Redshift, and Snowflake are designed around this model. See [Column-Oriented Storage](40_column_oriented_storage.md) for a detailed discussion.
+The fundamental solution to this problem is **column-oriented storage** — a different physical layout where values are organized by column rather than by row. Instead of reading entire rows, a column-oriented database reads only the columns the query needs, dramatically reducing I/O for analytical workloads. Purpose-built analytical databases such as DuckDB, ClickHouse, Redshift, and Snowflake are designed around this model. See [Column-Oriented Storage](41_column_oriented_storage.md) for a detailed discussion.
 
 Before the rise of these dedicated analytical engines, traditional row-oriented databases introduced their own adaptations to handle analytical workloads.
 
@@ -224,4 +224,4 @@ Recognizing the analytical limitations of row-oriented storage, major database v
 
 ---
 
-[← Previous: Sharding](37_sharding.md) | [Next: Storing Binary Data →](39_binary_data.md)
+[← Previous: Distributed SQL](38_distributed_sql.md) | [Next: Storing Binary Data →](40_binary_data.md)

@@ -29,9 +29,11 @@ Databases can be broadly classified into two categories.
 | Category                   | Data Model                 | Examples                                          |
 |----------------------------|----------------------------|---------------------------------------------------|
 | **Relational**             | Tables with rows & columns | Oracle, SQL Server, PostgreSQL, MySQL, SQLite     |
-| **Non-relational (NoSQL)** | Alternative data models    | Neo4j (Graph), Redis (Key-value), Cassandra (Wide-column), MongoDB (Document) |
+| **Non-relational (NoSQL)** | Alternative data models    | Redis (Key-value), MongoDB (Document), Cassandra (Wide-column), Neo4j (Graph) |
 
-> Some modern database systems support multiple data models. This guide focuses on relational databases.
+> Some modern database systems support multiple data models.
+
+This guide focuses on relational databases. For an introduction to NoSQL databases, see [NoSQL Databases](https://github.com/ManiAm/nosql-databases).
 
 ## Relational Databases
 
@@ -44,6 +46,8 @@ A DBMS designed for relational databases is called a **Relational Database Manag
 Relational databases have been around for decades, resulting in a mature ecosystem with extensive tooling and large communities.
 
 ### Popular Relational DBMS
+
+These are traditional single-server relational databases. Each runs on one machine and handles all data storage, queries, and transactions locally. They are the most widely used type of database and cover the majority of application needs.
 
 | DBMS                    | Initial Release |                                                             |
 |-------------------------|:---------------:|:-----------------------------------------------------------:|
@@ -58,7 +62,30 @@ Relational databases have been around for decades, resulting in a mature ecosyst
 
 > \* PostgreSQL's predecessor, POSTGRES, was first released in 1989 at UC Berkeley. SQL support was introduced in its successor, Postgres95, before the project was renamed PostgreSQL in 1996.
 
-> The databases listed here use **row-oriented storage** — they store each row's columns together on disk, a layout optimized for transactional workloads. A different approach, **column-oriented storage**, stores each column separately and is designed for analytical workloads. See [Column-Oriented Storage](40_column_oriented_storage.md) for details.
+These are **distributed SQL** (also called NewSQL) databases. They use the same relational model and SQL, but are designed from the ground up to run across multiple nodes with built-in replication, distribution, and survivability. See [Distributed SQL](38_distributed_sql.md) for details.
+
+| DBMS                    | Initial Release |                                                             |
+|-------------------------|:---------------:|:-----------------------------------------------------------:|
+| Google Spanner          | 2012 *          | <img src="../pics/db/google_spanner.png" width="95"/>       |
+| CockroachDB             | 2015 **         | <img src="../pics/db/cockroachdb.png" width="200"/>         |
+| TiDB                    | 2015            | <img src="../pics/db/tidb.png" width="90"/>                 |
+| YugabyteDB              | 2017            | <img src="../pics/db/yugabytedb.png" width="90"/>           |
+
+> \* 2012 refers to the publication of the original Google Spanner research paper. Cloud Spanner became generally available in 2017.
+
+> \*\* CockroachDB was first released in 2015, with the production-ready v1.0 following in May 2017.
+
+The databases listed above use **row-oriented storage** — they store each row's columns together on disk, a layout optimized for transactional workloads. A different approach, **column-oriented storage**, stores each column separately and is designed for analytical workloads. These databases are purpose-built for scanning large volumes of data quickly. See [Column-Oriented Storage](41_column_oriented_storage.md) for details.
+
+| DBMS                    | Initial Release |                                                             |
+|-------------------------|:---------------:|:-----------------------------------------------------------:|
+| Google BigQuery         | 2011            | <img src="../pics/db/bigquery.png" width="90"/>             |
+| Apache Druid            | 2011            | <img src="../pics/db/druid.png" width="120"/>               |
+| Amazon Redshift         | 2012            | <img src="../pics/db/redshift.png" width="150"/>            |
+| Snowflake               | 2014            | <img src="../pics/db/snowflake.png" width="100"/>           |
+| ClickHouse              | 2016            | <img src="../pics/db/click_house.png" width="120"/>         |
+| DuckDB                  | 2019            | <img src="../pics/db/duckDB.png" width="100"/>              |
+
 
 ## RDBMS Architecture
 

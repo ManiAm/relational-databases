@@ -99,7 +99,7 @@ In practice, binary data is usually inserted from application code rather than S
 
 Relational databases *can* store binary data, but doing so at scale introduces several challenges:
 
-- **Row size and page efficiency** — Large binary values stored inline take up space that could hold additional rows, reducing the number of rows per page. Databases can move large values out-of-line (e.g., via [TOAST](38_storage_layout.md) in PostgreSQL or LOB segments in Oracle), but reading those values then requires additional disk I/O.
+- **Row size and page efficiency** — Large binary values stored inline take up space that could hold additional rows, reducing the number of rows per page. Databases can move large values out-of-line (e.g., via [TOAST](39_storage_layout.md) in PostgreSQL or LOB segments in Oracle), but reading those values then requires additional disk I/O.
 
     <img src="../pics/toast.png" alt="TOAST: PostgreSQL moves oversized values out of the main tuple into a separate TOAST table" width="600">
 
@@ -205,4 +205,4 @@ Size is only one consideration. Access patterns, transactional requirements, sto
 
 ---
 
-[← Previous: Row-Oriented Storage](38_storage_layout.md) | [Next: Column-Oriented Storage →](40_column_oriented_storage.md)
+[← Previous: Row-Oriented Storage](39_storage_layout.md) | [Next: Column-Oriented Storage →](41_column_oriented_storage.md)
