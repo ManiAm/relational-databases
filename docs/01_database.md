@@ -47,7 +47,7 @@ Relational databases have been around for decades, resulting in a mature ecosyst
 
 ### Popular Relational DBMS
 
-These are traditional single-server relational databases. Each runs on one machine and handles all data storage, queries, and transactions locally. They are the most widely used type of database and cover the majority of application needs.
+These are traditional single-node relational databases. Each handles all data storage, queries, and transactions on one machine — either as a separate server process (e.g., MySQL, PostgreSQL) or as a library embedded in the application (e.g., SQLite). See [RDBMS Architecture](#rdbms-architecture) for the difference. They are the most widely used type of database and cover the majority of application needs.
 
 | DBMS                    | Initial Release |                                                             |
 |-------------------------|:---------------:|:-----------------------------------------------------------:|
